@@ -3,12 +3,13 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-name = "inferencekit"
+name = "inferencekit-core"
+packages = [{include = "inferencekit"}]
 version = "1.0.0"
 description = "A comprehensive AI inference kit with multi-provider support, caching, and monitoring."
-authors = ["Your Name <your.email@example.com>"]
+authors = ["Karan Bhatia <karanbhatiakb@gmail.com>"]
 readme = "README.md"
-repository = "https://github.com/your-org/inferencekit"
+repository = "https://github.com/karanbhatia007/inferencekit"
 license = "MIT"
 classifiers = [
     "Development Status :: 4 - Beta",

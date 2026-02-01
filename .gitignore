@@ -38,6 +38,12 @@ ENV/
 .DS_Store
 Thumbs.db
 
+# Test Artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+*.xml
+
 # Logs
 *.log
 

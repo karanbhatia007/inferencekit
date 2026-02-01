@@ -36,14 +36,14 @@ def get_requirements():
     return deps
 
 setup(
-    name="inferencekit",
+    name="inferencekit-core",
     version=get_version(),
     description="A comprehensive AI inference kit with multi-provider support, caching, and monitoring.",
     long_description=read_file("README.md"),
     long_description_content_type="text/markdown",
-    author="Your Name",
-    author_email="your.email@example.com",
-    url="https://github.com/your-org/inferencekit",
+    author="Karan Bhatia",
+    author_email="karanbhatiakb@gmail.com",
+    url="https://github.com/karanbhatia007/inferencekit",
     packages=find_packages(exclude=["tests", "examples"]),
     python_requires=">=3.9",
     install_requires=get_requirements(),
