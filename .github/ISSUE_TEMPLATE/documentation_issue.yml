@@ -1,0 +1,51 @@
+---
+name: Documentation Issue
+description: Report an issue with the documentation
+labels: ["documentation", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us improve our documentation!
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      description: A clear and concise description of the documentation issue.
+      placeholder: |
+        The documentation for the Router class is missing information about the failover routing strategy.
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Location of issue
+      description: Where is the documentation issue located? (file name, section, etc.)
+      placeholder: |
+        docs/router.md, section "Routing Strategies"
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-fix
+    attributes:
+      label: Suggested fix
+      description: How would you suggest fixing this documentation issue?
+      placeholder: |
+        Add a paragraph explaining the failover strategy and provide an example.
+    validations:
+      required: false
+  - type: input
+    id: inferencekit-version
+    attributes:
+      label: InferenceKit Version
+      description: What version of InferenceKit are you using?
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

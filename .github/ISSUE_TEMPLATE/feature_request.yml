@@ -1,0 +1,53 @@
+---
+name: Feature Request
+description: Suggest an idea for this project
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to suggest a new feature!
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the feature
+      description: A clear and concise description of the feature you want to see.
+      placeholder: |
+        I would like to see support for Google AI Studio models in InferenceKit.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Describe the use case
+      description: Describe the use case for this feature. Why do you need it?
+      placeholder: |
+        I need to use Google's Gemini models for my project, and it would be convenient to have them integrated with InferenceKit's existing features like caching and routing.
+    validations:
+      required: true
+  - type: textarea
+    id: implementation-suggestions
+    attributes:
+      label: Implementation suggestions
+      description: Any suggestions on how this could be implemented?
+      placeholder: |
+        - Add a new GoogleProvider class
+        - Support for Gemini models
+        - Integration with existing caching and routing
+    validations:
+      required: false
+  - type: input
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this feature to you?
+      placeholder: High/Medium/Low
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

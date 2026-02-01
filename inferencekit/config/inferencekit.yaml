@@ -1,0 +1,494 @@
+"""
+Default configuration for InferenceKit.
+This file contains comprehensive configuration examples for all components.
+"""
+
+# Core configuration
+project_name: "InferenceKit"
+version: "1.0.0"
+environment: "development"
+debug: true
+log_level: "INFO"
+data_dir: "./data"
+config_dir: "./config"
+hot_reload: true
+reload_interval: 10.0
+profiles: ["default", "dev"]
+
+# Model configurations
+models:
+  # OpenAI GPT-3.5 Turbo configuration
+  - provider: "openai"
+    model_name: "gpt-3.5-turbo"
+    cache:
+      enabled: true
+      max_size: 500
+      similarity_threshold: 0.8
+      ttl_seconds: 3600
+    provider_config:
+      api_key: "your-openai-api-key"
+      base_url: "https://api.openai.com/v1"
+      timeout: 10.0
+      max_retries: 3
+      retry_delay: 1.0
+      headers:
+        "Content-Type": "application/json"
+      verify_ssl: true
+    temperature: 0.7
+    max_tokens: 4000
+    top_p: 1.0
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+    stop_sequences: ["\n", "###"]
+    max_retry_time: 30.0
+    retry_on_rate_limit: true
+
+  # Anthropic Claude Haiku configuration
+  - provider: "anthropic"
+    model_name: "claude-3-haiku"
+    cache:
+      enabled: true
+      max_size: 500
+      similarity_threshold: 0.8
+      ttl_seconds: 3600
+    provider_config:
+      api_key: "your-anthropic-api-key"
+      base_url: "https://api.anthropic.com"
+      timeout: 10.0
+      max_retries: 3
+      retry_delay: 1.0
+      headers:
+        "x-api-key": "${ANTHROPIC_API_KEY}"
+      verify_ssl: true
+    temperature: 0.7
+    max_tokens: 4000
+    top_p: 1.0
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+    stop_sequences: ["\n", "###"]
+    max_retry_time: 30.0
+    retry_on_rate_limit: true
+
+  # Local Ollama model configuration
+  - provider: "local"
+    model_name: "llama2"
+    cache:
+      enabled: true
+      max_size: 1000
+      similarity_threshold: 0.7
+      ttl_seconds: 1800
+    provider_config:
+      api_key: ""
+      base_url: "http://localhost:11434"
+      timeout: 30.0
+      max_retries: 2
+      retry_delay: 2.0
+      headers: {}
+      verify_ssl: false
+    temperature: 0.8
+    max_tokens: 2048
+    top_p: 0.9
+    frequency_penalty: 0.1
+    presence_penalty: 0.1
+    stop_sequences: ["\n", "###"]
+    max_retry_time: 60.0
+    retry_on_rate_limit: false
+
+# Provider configurations
+providers:
+  openai:
+    api_key: "your-openai-api-key"
+    base_url: "https://api.openai.com/v1"
+    timeout: 10.0
+    max_retries: 3
+    retry_delay: 1.0
+    headers:
+      "Content-Type": "application/json"
+    verify_ssl: true
+    proxy: null
+
+  anthropic:
+    api_key: "your-anthropic-api-key"
+    base_url: "https://api.anthropic.com"
+    timeout: 10.0
+    max_retries: 3
+    retry_delay: 1.0
+    headers:
+      "x-api-key": "${ANTHROPIC_API_KEY}"
+    verify_ssl: true
+    proxy: null
+
+  local:
+    api_key: ""
+    base_url: "http://localhost:11434"
+    timeout: 30.0
+    max_retries: 2
+    retry_delay: 2.0
+    headers: {}
+    verify_ssl: false
+    proxy: null
+
+# Global cache configuration
+cache:
+  enabled: true
+  max_size: 1000
+  similarity_threshold: 0.8
+  ttl_seconds: 3600
+  eviction_policy: "LRU"
+  compression: false
+
+# Monitoring configuration
+monitoring:
+  enabled: true
+  sampling_rate: 1.0
+  metrics:
+    enabled: true
+    reporting_interval: 60
+    endpoints:
+      - "http://localhost:9090/metrics"
+      - "http://localhost:8125/statsd"
+  tracing:
+    enabled: true
+    sampling_rate: 0.1
+    jaeger:
+      endpoint: "http://localhost:14268/api/traces"
+      service_name: "inferencekit"
+  logging:
+    enabled: true
+    level: "INFO"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Streaming configuration
+streaming:
+  enabled: true
+  chunk_size: 100
+  buffer_size: 1024
+  timeout: 30.0
+  max_concurrent_streams: 10
+  compression: false
+
+# Router configuration
+router:
+  enabled: true
+  strategy: "default"
+  fallback_model: "gpt-3.5-turbo"
+  routing_rules:
+    - condition: "contains_code"
+      model: "gpt-4"
+      priority: 1
+    - condition: "contains_math"
+      model: "claude-3-sonnet"
+      priority: 2
+  load_balancing: "round_robin"
+  health_checks:
+    enabled: true
+    interval: 30
+    timeout: 5
+    max_fails: 3
+
+# Security configuration
+security:
+  api_keys:
+    openai: "${OPENAI_API_KEY}"
+    anthropic: "${ANTHROPIC_API_KEY}"
+  encryption:
+    enabled: false
+    key_rotation_interval: 86400
+  authentication:
+    enabled: true
+    token_expiry: 3600
+    refresh_interval: 1800
+
+# Advanced configuration
+advanced:
+  experimental_features:
+    enabled: false
+    features: ["function_calling", "tool_use"]
+  performance:
+    batch_size: 10
+    max_concurrency: 5
+    connection_pool_size: 20
+  debugging:
+    enabled: false
+    log_requests: false
+    log_responses: false
+    log_cache_hits: true
+
+# Environment-specific overrides
+profiles:
+  production:
+    environment: "production"
+    debug: false
+    log_level: "WARNING"
+    cache:
+      max_size: 5000
+      ttl_seconds: 86400
+    monitoring:
+      sampling_rate: 0.5
+    streaming:
+      max_concurrent_streams: 50
+
+  testing:
+    environment: "testing"
+    debug: true
+    log_level: "DEBUG"
+    cache:
+      enabled: true
+      max_size: 100
+      ttl_seconds: 300
+    monitoring:
+      enabled: false
+    streaming:
+      enabled: false
+
+  staging:
+    environment: "staging"
+    debug: true
+    log_level: "INFO"
+    cache:
+      max_size: 2000
+      ttl_seconds: 3600
+    monitoring:
+      sampling_rate: 0.8
+    streaming:
+      max_concurrent_streams: 20
+
+# Development-specific settings
+profiles:
+  dev:
+    debug: true
+    log_level: "DEBUG"
+    cache:
+      enabled: true
+      max_size: 200
+      ttl_seconds: 600
+    monitoring:
+      enabled: true
+      sampling_rate: 1.0
+    streaming:
+      enabled: true
+      chunk_size: 50
+    router:
+      enabled: true
+      strategy: "performance"
+      fallback_model: "claude-3-haiku"
+
+# Security keys (should be set via environment variables)
+security:
+  api_keys:
+    openai: "${OPENAI_API_KEY}"
+    anthropic: "${ANTHROPIC_API_KEY}"
+    huggingface: "${HUGGINGFACE_API_KEY}"
+
+# Custom models
+models:
+  - provider: "huggingface"
+    model_name: "mistralai/Mistral-7B-Instruct-v0.2"
+    cache:
+      enabled: true
+      max_size: 300
+      similarity_threshold: 0.7
+      ttl_seconds: 1800
+    provider_config:
+      api_key: "${HUGGINGFACE_API_KEY}"
+      base_url: "https://api-inference.huggingface.co/models"
+      timeout: 20.0
+      max_retries: 3
+      retry_delay: 1.5
+    temperature: 0.8
+    max_tokens: 4096
+    top_p: 0.9
+    frequency_penalty: 0.1
+    presence_penalty: 0.0
+    stop_sequences: ["\n", "###"]
+    max_retry_time: 45.0
+    retry_on_rate_limit: true
+
+# Additional configurations
+advanced:
+  logging:
+    formatters:
+      detailed:
+        format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s [%(filename)s:%(lineno)d]"
+      simple:
+        format: "%(asctime)s - %(levelname)s - %(message)s"
+    handlers:
+      file:
+        class: "logging.handlers.RotatingFileHandler"
+        filename: "./logs/inferencekit.log"
+        maxBytes: 10485760
+        backupCount: 5
+        formatter: "detailed"
+      console:
+        class: "logging.StreamHandler"
+        formatter: "simple"
+    loggers:
+      inferencekit:
+        level: "DEBUG"
+        handlers: ["file", "console"]
+        propagate: false
+
+  metrics:
+    prometheus:
+      enabled: true
+      endpoint: "/metrics"
+      port: 9090
+    statsd:
+      enabled: false
+      host: "localhost"
+      port: 8125
+
+  tracing:
+    opentelemetry:
+      enabled: true
+      service_name: "inferencekit"
+      exporter: "jaeger"
+      jaeger:
+        endpoint: "http://localhost:14268/api/traces"
+      sampling_rate: 0.1
+
+# Cache configuration examples
+cache:
+  # In-memory cache settings
+  memory:
+    max_size: 1000
+    ttl_seconds: 3600
+    cleanup_interval: 300
+
+  # Redis cache configuration (if enabled)
+  redis:
+    enabled: false
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: ""
+    key_prefix: "inferencekit:cache"
+    connection_timeout: 5
+
+  # File-based cache configuration
+  file:
+    enabled: false
+    directory: "./cache"
+    max_file_size: 1048576
+    compression: true
+
+# Database configuration (for persistence)
+database:
+  main:
+    type: "sqlite"
+    connection_string: "./data/inferencekit.db"
+    pool_size: 10
+    max_overflow: 20
+    pool_timeout: 30
+    pool_recycle: 3600
+
+  # PostgreSQL configuration
+  postgres:
+    enabled: false
+    host: "localhost"
+    port: 5432
+    database: "inferencekit"
+    user: "inferencekit"
+    password: "password"
+    ssl_mode: "prefer"
+
+# Queue configuration (for batch processing)
+queue:
+  enabled: false
+  type: "redis"
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 1
+    password: ""
+    queue_name: "inferencekit:queue"
+  batch_size: 10
+  max_retries: 3
+  retry_delay: 60
+
+# Rate limiting configuration
+rate_limiting:
+  enabled: true
+  default_limit: "100/minute"
+  provider_limits:
+    openai: "1000/minute"
+    anthropic: "500/minute"
+    local: "5000/minute"
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 2
+    password: ""
+
+# Webhook configuration (for integrations)
+webhooks:
+  enabled: false
+  endpoint: "/webhook"
+  secret: "your-webhook-secret"
+  events:
+    - "request_completed"
+    - "cache_hit"
+    - "error_occurred"
+  targets:
+    - url: "https://your-webhook-endpoint.com"
+      enabled: true
+      retry_attempts: 3
+      retry_delay: 5
+
+# Feature flags
+feature_flags:
+  experimental_models: false
+  advanced_routing: false
+  predictive_caching: false
+  multi_provider_chaining: false
+  cost_optimization: true
+  request_batching: true
+
+# Cost tracking configuration
+cost_tracking:
+  enabled: true
+  provider_costs:
+    openai:
+      gpt-3.5-turbo: 0.002
+      gpt-4: 0.06
+    anthropic:
+      claude-3-haiku: 0.00025
+      claude-3-sonnet: 0.00275
+      claude-3-opus: 0.015
+    local:
+      llama2: 0.00001
+  reporting_interval: 3600
+  export:
+    enabled: false
+    format: "csv"
+    destination: "./cost_reports"
+
+# User management (for multi-tenant setups)
+user_management:
+  enabled: false
+  auth:
+    type: "jwt"
+    secret: "your-jwt-secret"
+    algorithm: "HS256"
+    expiration: 86400
+  roles:
+    admin: ["*"]
+    user: ["read", "write"]
+    viewer: ["read"]
+
+# Custom middleware configuration
+middleware:
+  enabled: false
+  chain:
+    - "auth"
+    - "logging"
+    - "metrics"
+    - "caching"
+    - "validation"
+  custom:
+    request_validation:
+      enabled: true
+      schema: "request_schema.json"
+    response_transformation:
+      enabled: false
+      rules: []
